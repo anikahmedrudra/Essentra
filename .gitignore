@@ -1,0 +1,13 @@
+# secrets & private files must never be committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service_account*.json
+node_modules/
+*.log
+.DS_Store
+# database migrations stay OUT of the public web root
+sql/
+supabase/

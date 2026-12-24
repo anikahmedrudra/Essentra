@@ -1,0 +1,75 @@
+
+#admin .order-ledger .order-card,#acctView_orderDetail{--order-line:#dce6e0;--order-wash:#f2f7f4;--order-ink:#183c31}
+#admin .order-ledger .order-card-header{align-items:start;margin-bottom:16px;padding:0 0 16px;border-color:var(--order-line)}
+#admin .order-ledger .order-card-header>div{min-width:0}
+#admin .order-ledger .order-content-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:16px}
+#admin .order-ledger :is(.order-items-panel,.order-finance-panel,.history-progress){min-width:0;border:1px solid var(--order-line);border-radius:12px;padding:16px;background:#fff}
+#admin .order-ledger h3{margin:0 0 10px;font-size:.98rem;color:var(--order-ink)}
+#admin .order-ledger :is(.order-products-list,.order-summary-box,.order-payment-row,.order-stepper){margin:0}
+#admin .order-ledger .order-summary-box{padding:12px;gap:8px}
+#admin .order-ledger .os-val{overflow-wrap:anywhere}
+#admin .order-ledger .order-payment-row{padding:8px 0 0;border:0;flex-wrap:wrap}
+#admin .order-ledger .history-progress{background:var(--order-wash)}
+#admin .order-ledger .order-step.current .order-step-dot{background:#24594a;color:#fff;border-color:#24594a}
+#admin .order-ledger .order-footer-actions{margin-top:14px}
+
+#acctView_orderDetail .order-detail-head h2{color:var(--order-ink)}
+#acctView_orderDetail #odIdHeading{display:block;font-style:normal;font-size:.82rem;letter-spacing:.04em;margin-top:6px;color:#52695f;overflow-wrap:anywhere}
+#acctView_orderDetail .order-detail-grid{grid-template-columns:minmax(0,1fr) minmax(220px,.48fr);gap:16px;margin-top:16px}
+#acctView_orderDetail :is(.order-detail-card,.order-history-timeline){border:1px solid var(--order-line);border-radius:12px;background:#fff;padding:clamp(12px,3vw,20px);min-width:0}
+#acctView_orderDetail .order-detail-info-grid{gap:10px}
+#acctView_orderDetail .order-detail-info-grid>div{min-width:0;padding:12px;border-radius:8px;background:var(--order-wash);overflow-wrap:anywhere}
+#acctView_orderDetail .order-detail-products-table{width:100%;table-layout:fixed}
+#acctView_orderDetail .order-detail-products-table :is(th,td){white-space:normal;overflow-wrap:anywhere}
+#acctView_orderDetail .order-detail-products-table :is(th,td):first-child{width:57%}
+
+:is(#odTracker,#trkResult,#trkAcctResult) .trk-card{border:1px solid #dce6e0;border-radius:14px;background:#fff;color:#183c31;overflow-wrap:anywhere}
+:is(#odTracker,#trkResult,#trkAcctResult) .trk-in{padding:clamp(12px,3vw,22px)}
+:is(#odTracker,#trkResult,#trkAcctResult) .trk-now{background:#eaf4ee;border:1px solid #d5e7db;border-radius:10px;color:#183c31}
+:is(#odTracker,#trkResult,#trkAcctResult) .trk-now-title{color:#154e3c}
+:is(#odTracker,#trkResult,#trkAcctResult) .trk-step.current .trk-dot{background:#24594a;color:#fff;border-color:#24594a}
+:is(#odTracker,#trkResult,#trkAcctResult) .trk-cols>div{min-width:0;background:#f7faf7;border:1px solid #e1e9e4;border-radius:10px;padding:12px}
+#trackOverlay .trk-modal{max-width:min(900px,96vw);border-radius:14px}
+#trackOverlay .trk-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:10px}
+#trackOverlay .trk-form .form-group{margin:0;min-width:0}
+:is(#trackOverlay,#acctView_track) .trk-go{background:#194d3e;color:#fff;border-radius:8px;min-height:42px}
+#acctView_track .trk-search{gap:10px}
+#acctView_track #trkAcctInput{min-width:0}
+@media(max-width:760px){
+ #admin .order-ledger .order-content-grid,#acctView_orderDetail .order-detail-grid{grid-template-columns:minmax(0,1fr)}
+ :is(#odTracker,#trkResult,#trkAcctResult) .trk-steps{grid-template-columns:minmax(0,1fr)}
+ :is(#odTracker,#trkResult,#trkAcctResult) .trk-cols{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:540px){
+ #trackOverlay .trk-form,#acctView_orderDetail .order-detail-info-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+
+/* Shared order colors and timeline. */
+#myOrdersContainer .myorder-view-btn,#myOrdersContainer .invoice-open{
+  min-height:38px;padding:8px 13px;border:1px solid #b9d0c6;border-radius:8px;
+  background:#f3f8f5;color:#235443;font-weight:650;letter-spacing:0;text-transform:none;
+}
+#myOrdersContainer .myorder-view-btn:not(.myorder-track-btn){
+  background:#1d5141;color:#fff;border-color:#1d5141;
+}
+#myOrdersContainer .myorder-view-btn:hover,#myOrdersContainer .invoice-open:hover{background:#153e31;color:#fff;border-color:#153e31}
+#myOrdersContainer .myorder-view-btn:focus-visible,#myOrdersContainer .invoice-open:focus-visible{outline:2px solid #397b66;outline-offset:2px}
+:is(#acctView_orderDetail,#myOrdersContainer,#trkResult,#trkAcctResult) .order-status.status-pending{background:#fff1d4;color:#72480d;border-color:#e9ca90}
+:is(#acctView_orderDetail,#myOrdersContainer,#trkResult,#trkAcctResult) .order-status:is(.status-delivered,.status-finished){background:#e4f2ea;color:#205a42;border-color:#b7d5c4}
+:is(#acctView_orderDetail,#myOrdersContainer,#trkResult,#trkAcctResult) .order-status.status-cancelled{background:#faece8;color:#8e3b30;border-color:#e4bcb3}
+#myOrdersContainer .trk-mini{background:#f0f6f2;border:1px solid #dae6de;border-radius:8px;padding:9px 11px}
+#myOrdersContainer .trk-mini-txt{display:flex;justify-content:space-between;gap:8px;color:#24594a}
+#admin .order-ledger :is(.order-items-panel,.order-finance-panel,.history-progress){
+  width:100%;max-width:none;margin:0;box-sizing:border-box;
+}
+#admin .order-ledger .order-content-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#admin .order-ledger .order-product-line{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center}
+#admin .order-ledger .order-product-line img{object-fit:contain}
+#admin .order-ledger .order-product-name{min-width:0;overflow-wrap:anywhere}
+#admin .order-ledger .order-product-total{white-space:nowrap}
+
+@media(max-width:1040px){
+ #admin .order-ledger .order-content-grid{grid-template-columns:minmax(0,1fr)}
+}
+

@@ -1,0 +1,60 @@
+/* Single-order preview and dispatch copy */
+.invoice-actions{display:flex;justify-content:flex-end;margin:8px 0}
+#admin button.invoice-open,button.invoice-open {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 14px;margin:5px 0;min-height:36px;line-height:1.2;
+  background:#f4f8f5;color:#174935;border:1px solid #abc4b5;border-radius:8px;
+  font-size:13px;font-weight:600;cursor:pointer;letter-spacing:0;text-transform:none
+}
+#admin button.invoice-open:hover,button.invoice-open:hover,#orderSuccess button.invoice-open {
+  color:white;background:#184735;border-color:#184735
+}
+#orderSuccess button.invoice-open{min-height:44px;padding-inline:26px;margin-bottom:14px}
+@media screen{body:has(#invoicePreview[open]){overflow:hidden}}
+#invoicePreview{
+  margin:auto;padding:0;width:min(800px,96vw);max-width:100vw;max-height:94vh;max-height:94dvh;
+  border:none;border-radius:14px;box-shadow:0 24px 90px #0b291f50;
+  overscroll-behavior:contain;overflow:auto;color:#193e31;background:white;text-align:left
+}
+#invoicePreview::backdrop{background:#10281fe0}
+#invoicePreview .invoice-bar{
+  position:sticky;top:0;background:#f3f6f3;display:flex;align-items:center;flex-wrap:wrap;
+  gap:10px 16px;padding:12px 20px;border-bottom:1px solid #d2dfd6;z-index:1
+}
+#invoicePreview label,#invoicePreview button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:600;cursor:pointer}
+#invoicePreview input[type=checkbox]{margin:0;appearance:auto;width:16px;height:16px;accent-color:#194735}
+#invoicePreview button{min-height:40px;padding:9px 15px;border-radius:8px;border:none;line-height:1.2}
+#invoicePreview .invoice-print{margin-left:auto;background:#154635;color:white}
+#invoicePreview .invoice-close{background:white;color:#1a3f33;border:1px solid #cedbd2;font:24px/1 Arial;padding:0;width:40px}
+#invoicePreview button:hover{filter:brightness(.92)}
+#invoicePreview textarea{margin:14px 4% 0;padding:12px;width:92%;border:1px solid #afc3b6;border-radius:7px;font:16px/1.4 Arial,sans-serif;resize:vertical}
+#invoicePreview [hidden],#invoicePrint [hidden],#invoicePrint{display:none!important}
+#invoicePreview .invoice-paper{padding:clamp(14px,4vw,38px)}
+.invoice-paper table{font-family:inherit}
+.invoice-paper tr{break-inside:avoid}
+.invoice-paper :is(td,th){white-space:normal;letter-spacing:normal;text-transform:none}
+.invoice-paper :is(td,th)[align=right]{text-align:right}
+.invoice-paper :is(td,th)[align=center]{text-align:center}
+.invoice-paper .invoice-lines :is(td,th):not(:first-child){white-space:nowrap}
+.invoice-paper .invoice-lines td:first-child{width:54%}
+.invoice-paper .invoice-lines thead{display:table-header-group}
+.invoice-paper :is(.invoice-dispatch-note,.invoice-customer-note){break-inside:avoid}
+@media screen and (max-width:580px) {
+  #invoicePreview{width:100vw;max-height:100dvh;border-radius:0}
+  #invoicePreview .invoice-bar{padding:10px 12px;gap:8px 14px}
+  #invoicePreview .invoice-bar label{order:1;min-height:30px}
+  #invoicePreview .invoice-bar:has(label):before{content:"";flex-basis:100%;height:0;order:1;margin-bottom:-8px}
+  #invoicePreview .invoice-paper{font-size:12px!important}
+  #invoicePreview .invoice-title{font-size:19px!important}
+  #invoicePreview .invoice-lines :is(td,th){padding-inline:3px!important}
+  #invoicePreview .invoice-lines img{display:block;float:none;margin:0 0 4px!important;height:36px}
+  #invoicePreview .invoice-logo{width:105px}
+}
+@page dispatch {size:A4;margin:14mm}
+@media print {
+  html:has(#invoicePrint),body:has(#invoicePrint){max-height:none!important;contain:none!important;transform:none!important;display:block!important;background:white!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important;position:static!important;width:auto!important}
+  html body:has(#invoicePrint)>*:not(#invoicePrint):not(#invoicePreview),
+  html body:has(#invoicePrint)>#invoicePreview,body:has(#invoicePrint)::before,body:has(#invoicePrint)::after,
+  #invoicePreview::backdrop,button.invoice-open,#admin button.invoice-open{display:none!important}
+  html body:has(#invoicePrint)>#invoicePrint{page:dispatch;display:block!important;position:static!important;margin:0!important;padding:0!important;width:100%!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

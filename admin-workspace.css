@@ -1,0 +1,168 @@
+
+#admin :is(#tab-orders,#tab-customers).tab-content{
+  background:transparent;border:0;box-shadow:none;padding:0;min-width:0;
+}
+#admin :is(#tab-orders,#tab-customers) .page-imprint{display:none}
+#admin :is(#tab-orders,#tab-customers) .admin-page-head{
+  margin:0 0 16px;padding:18px clamp(14px,3vw,26px);background:#fff;
+  border:1px solid #dae5e0;border-radius:13px;
+}
+#admin :is(#tab-orders,#tab-customers) .report-controls{
+  background:#fff;border:1px solid #dae5e0;border-radius:12px;padding:12px;gap:9px;margin:0 0 10px;
+}
+#admin :is(#tab-orders,#tab-customers) .report-caption{
+  background:#e7f2ed;border:0;border-radius:9px;color:#204739;padding:10px 14px;
+}
+#admin #tab-orders .order-tools{border-radius:12px}
+#admin #tab-orders #ledgerQuery{width:min(100%,520px);max-width:none}
+#admin .workspace-empty{
+  padding:clamp(22px,5vw,50px) 16px;text-align:center;border:1px dashed #c0d4c9;border-radius:12px;
+  background:#f9fcfa;color:#3f5a50;
+}
+#admin #customersGrid:not(:empty){display:grid;gap:8px}
+#admin #customersGrid .customer-ledger{
+  background:#fff;border:1px solid #dae5e0;border-radius:11px;
+  padding:12px 15px;align-items:center;overflow-wrap:anywhere;min-width:0;
+}
+#admin #customersGrid .ledger-actions{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+#admin #customersGrid .ledger-actions button:first-child{background:#e9f3ee;color:#174b38;border:1px solid #bed6ca}
+#admin #customersGrid .ledger-actions button:last-child{color:#843c31;border-color:#e3cbc5}
+#admin .manual-status-count{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  margin-top:16px;padding:12px 14px;background:#eaf4ef;border:1px solid #d6e7de;border-radius:10px;color:#204c3b;
+}
+#admin .manual-status-count small{display:block;color:#48655a;margin-top:3px}
+#admin .manual-status-count b{font-size:1.2rem}
+#admin .workspace-settings,#admin #orderOffersForm{
+  box-sizing:border-box;width:100%;max-width:none;margin-inline:auto;min-width:0;
+}
+#admin .workspace-settings .admin-card,#admin #orderOffersForm{
+  border:1px solid #d9e5df;border-radius:14px;background:#fff;
+  padding:clamp(14px,3vw,25px);box-shadow:0 3px 10px #1b463008;
+}
+#admin .workspace-settings .admin-card-head{
+  padding:0 0 14px;margin-bottom:16px;border-bottom:1px solid #e1ebe5;align-items:start;
+}
+#admin .workspace-settings .admin-card-icon{
+  flex:none;background:#e5f2ec;color:#1a5040;border-radius:10px;
+}
+#admin .workspace-settings :is(.form-group,.admin-card-titles){min-width:0;overflow-wrap:anywhere}
+#admin .workspace-settings :is(.form-input,.form-select),#admin #orderOffersForm .form-input{
+  background:#fbfdfc;border-color:#c8d9d0;max-width:100%;min-width:0;
+}
+#admin .workspace-settings :is(.form-input,.form-select):focus,#admin #orderOffersForm input:focus{
+  outline:2px solid #588a74;outline-offset:1px;
+}
+#admin .workspace-settings>button.submit-product-btn{display:block;margin:12px 0 0 auto}
+#admin #tab-payment .admin-card{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+}
+#admin #tab-payment .admin-card-head{grid-column:1/-1}
+#admin #tab-payment .admin-card .form-group{margin:0}
+#admin #tab-atomizers .atz-admin-row{
+  background:#f8fbf9;border:1px solid #deebe4;border-radius:12px;padding:14px;margin-block:10px;
+}
+#admin #tab-atomizers .atz-admin-fields,#admin #tab-atomizers .atz-admin-grid>*{min-width:0}
+#admin #tab-atomizers .atz-admin-thumb{background:white}
+#admin #tab-atomizers .atz-admin-thumb img{object-fit:contain}
+#admin #orderOffersForm .offer-tier{background:#f7fbf8;border-color:#d9e8df;border-radius:10px}
+#admin #salePurchaseHint{display:block;margin-top:4px;font-size:.74rem;font-weight:400;color:#4c655a;overflow-wrap:anywhere}
+#admin #salePurchaseHint:empty{display:none}
+@media(max-width:760px){
+ #admin #tab-payment .admin-card{grid-template-columns:minmax(0,1fr)}
+ #admin #ordersContainer,#admin #customersGrid{min-width:0}
+ #admin :is(#tab-orders,#tab-customers) .report-caption{flex-wrap:wrap;gap:5px}
+}
+
+#admin #salePurchaseEdit{margin-top:6px}
+#admin #salePurchaseEdit[hidden]{display:none}
+#admin #tab-settings .store-settings-group{padding:14px;border:1px solid #deebe4;border-radius:10px;background:#f8fbf9;min-width:0}
+#admin #tab-settings .store-settings-group legend{padding:0 5px;color:#245543;font-weight:700}
+#admin #tab-settings .store-settings-group .form-group:last-child{margin-bottom:0}
+#admin #tab-delivery .admin-2col{gap:14px}
+#admin #tab-adminLogin .workspace-settings .admin-card + .admin-card{margin-top:14px}
+#admin #tab-payment .workspace-settings .form-group{padding:13px;background:#f2f8f4;border:1px solid #deebe4;border-radius:9px}
+@media(min-width:1060px){
+ #admin #tab-settings .workspace-settings .admin-card:has(.store-settings-group){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ #admin #tab-settings .workspace-settings .admin-card-head{grid-column:1/-1}
+}
+
+@media(max-width:680px){
+ #admin .cs-table-wrap{overflow:visible}
+ #admin .cs-table,#admin .cs-table tbody{display:block;min-width:0;width:100%}
+ #admin .cs-table thead{display:none}
+ #admin .cs-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:12px;margin:8px 0;background:#fff;border:1px solid #dce6e1;border-radius:10px}
+ #admin .cs-table tbody td{display:block;padding:4px;border:0;min-width:0;white-space:normal;overflow-wrap:anywhere}
+ #admin .cs-table tbody td:first-child,#admin .cs-table tbody td.cs-act{grid-column:1/-1}
+ #admin .cs-table tbody td[data-label]::before{content:attr(data-label);display:block;font-size:.72rem;color:#476056}
+ #admin .cs-table tbody .cs-act button{margin:0 6px 0 0}
+}
+
+#admin .admin-main #offlineSaleForm{
+  grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px 16px;
+}
+#admin #offlineSaleForm label{display:grid;align-content:start;gap:6px;min-width:0}
+#admin #offlineSaleForm :is(select,input:not([type=checkbox]),button[type=submit]){
+  height:44px;min-height:44px;max-width:100%;box-sizing:border-box;margin:0;
+}
+#admin #offlineSaleForm .sale-purchase{grid-column:span 1}
+#admin #offlineSaleForm .sale-purchase-support{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-width:0;padding:11px 13px;border:1px solid #dce7e1;border-radius:8px;background:#f8fbf9;
+}
+#admin #offlineSaleForm .sale-purchase-support:has(#salePerfumeSummary:empty):has(#salePurchaseHint:empty){display:none}
+#admin #offlineSaleForm .sale-purchase-support>div{min-width:0;overflow-wrap:anywhere}
+#admin #offlineSaleForm .sale-purchase-support :is(strong,span,small){display:block}
+#admin #offlineSaleForm .sale-purchase-support :is(strong,span,small):empty{display:none}
+#admin #salePurchaseSummary{color:#345b50;font-size:.83rem}
+#admin #offlineSaleForm #salePurchaseEdit{flex:none;width:auto;margin:0}
+#admin #offlineSaleForm .sale-submit-row{
+  grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(120px,.65fr);align-items:end;gap:14px 16px;
+}
+@media(max-width:670px){
+ #admin .admin-main #offlineSaleForm{grid-template-columns:minmax(0,1fr)}
+ #admin #offlineSaleForm .sale-submit-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #admin #offlineSaleForm button[type=submit]{grid-column:1/-1}
+}
+@media(max-width:395px){
+ #admin #offlineSaleForm .sale-submit-row{grid-template-columns:minmax(0,1fr)}
+ #admin #offlineSaleForm .sale-purchase-support{flex-wrap:wrap}
+}
+
+#admin .channel-ring{position:relative}
+#admin .channel-ring svg{width:100%;height:100%;overflow:visible}
+#admin .channel-ring .channel-readout{pointer-events:none;text-align:center}
+#admin .channel-ring circle{cursor:pointer;pointer-events:stroke}
+#admin .channel-ring circle:is(:hover,:focus-visible){stroke-width:24;outline:none}
+
+#admin .month-revenue-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,1fr);align-items:center;gap:10px;margin-bottom:12px}
+#admin .month-revenue-lead .month-total{min-width:0;margin:0}
+#admin .month-revenue-lead .month-total strong{overflow-wrap:anywhere}
+#admin .revenue-trend{min-width:0;padding:5px 0 0}
+#admin .revenue-trend-plot{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+#admin .revenue-trend-month{position:relative;display:grid;justify-items:center;padding-top:52px;min-width:0;border-radius:4px}
+#admin .revenue-trend-line{position:absolute;top:0;left:50%;width:100%;height:46px;background:#a9d7c7;pointer-events:none;
+  clip-path:polygon(0 var(--point-y),100% var(--next-y),100% calc(var(--next-y) + 2px),0 calc(var(--point-y) + 2px))}
+#admin .revenue-trend-dot{position:absolute;top:calc(var(--point-y) + 1px);left:50%;width:7px;height:7px;
+  transform:translate(-50%,-50%);z-index:1;border-radius:50%;background:#a9d7c7;pointer-events:none}
+#admin .revenue-trend-month.is-current .revenue-trend-dot{width:9px;height:9px;background:#f2ce8a}
+#admin .revenue-trend-month small{color:#f0f7f4;font-size:10px}
+#admin .revenue-trend-tip{display:none;position:absolute;z-index:1;bottom:calc(100% + 4px);right:0;background:#fff;color:#18483b;padding:4px 7px;border-radius:5px;white-space:nowrap;font-size:12px}
+#admin .revenue-trend-month:is(:hover,:focus) .revenue-trend-tip{display:block}
+#admin .revenue-trend-month:focus-visible{outline:2px solid #f2ce8a;outline-offset:1px}
+@media(max-width:460px){#admin .month-revenue-lead{grid-template-columns:minmax(0,1fr)}}
+
+#admin #dashBarChart .dash-month[data-has-revenue=true] .dash-month-bar{
+  background:linear-gradient(to top,#0d5548 0 var(--online-share),#b58b49 var(--online-share) 100%);
+}
+#admin #dashBarChart .dash-month[data-has-revenue=false] .dash-month-bar{background:#d1ded8}
+
+
+#admin #salesRevenuePeriod{margin-top:3px;font-size:.78rem;color:#4c6861}
+#admin .income-plot[data-month] .income-dates span{visibility:hidden}
+#admin .income-plot[data-month] .income-dates span:nth-child(5n + 2){visibility:visible}
+#admin .income-plot[data-month] .income-graph button span{border-radius:3px 3px 0 0}
+@media(max-width:600px){
+ #admin .income-plot[data-month] .income-dates span:nth-child(5n + 2){visibility:hidden}
+ #admin .income-plot[data-month] .income-dates span:nth-child(10n + 2){visibility:visible}
+}
