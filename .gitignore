@@ -11,3 +11,4 @@ node_modules/
 # database migrations stay OUT of the public web root
 sql/
 supabase/
+.codex-attachments/
